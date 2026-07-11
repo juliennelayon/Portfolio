@@ -11,39 +11,43 @@
       />
     </div>
 
+
     <header class="topbar">
       <a href="#home" class="brand">Julienne</a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a 
-          v-for="nav in navLinks" 
-          :key="nav.id" 
-          :href="nav.link" 
-          :class="{ active: activeSection === nav.id }"
-        >
-          {{ nav.text }}
-        </a>
+        <a href="#home" :class="{ active: activeSection === 'home' }">Home</a>
+        <a href="#about" :class="{ active: activeSection === 'about' }">About</a>
+        <a href="#projects" :class="{ active: activeSection === 'projects' }">Hobbies</a>
+        <a href="#contact" :class="{ active: activeSection === 'contact' }">Contact</a>
       </nav>
     </header>
+
 
     <main class="content">
       <section id="home" class="hero section">
         <div class="hero-copy">
-          <p class="eyebrow">{{ heroData.eyebrow }}</p>
-          <h1>{{ heroData.title }}</h1>
-          <p class="intro">{{ heroData.description }}</p>
+          <p class="eyebrow">BSIT • BLOCK-3A • STUDENT </p>
+          <h1>Hi, I'm Julienne J. Layon.</h1>
+          <p class="intro">
+            A BSIT student who believes great websites should feel clear,
+            personal, and welcoming. I’m learning to turn ideas into polished digital experiences one
+            project at a time.
+          </p>
           <div class="hero-actions">
             <a href="#about" class="button primary">Explore my story</a>
             <a href="#contact" class="button secondary">Let’s connect</a>
           </div>
         </div>
 
+
         <div class="hero-visual" aria-label="Portrait photo">
           <div class="portrait-frame">
-            <img :src="heroData.imageSrc" :alt="heroData.imageAlt" />
+            <img src="/portrait.jpg" alt="Photo of Julienne" />
             <div class="starlight" />
           </div>
         </div>
       </section>
+
 
       <section id="about" class="section about-card">
         <div class="section-heading">
@@ -51,12 +55,24 @@
           <h2>Driven by curiosity and a like for learning.</h2>
         </div>
         <div class="about-grid">
-          <article v-for="(about, index) in aboutCards" :key="index" class="glass-card">
-            <h3>{{ about.title }}</h3>
-            <p>{{ about.content }}</p>
+          <article class="glass-card">
+            <h3>My About</h3>
+            <p>
+              I’m a 3rd year BSIT student at Consolatrix College of Toledo City, Inc., pursuing a future
+              in web development and software engineering. My goal is to keep learning through real-world
+              projects, and continuous practice.
+            </p>
+          </article>
+          <article class="glass-card">
+            <h3>What fuels me</h3>
+            <p>
+              I enjoy turning ideas into clean interfaces, and learning
+              how thoughtful design can make technology feel more human.
+            </p>
           </article>
         </div>
       </section>
+
 
       <section id="projects" class="section hobbies-section">
         <div class="section-heading">
@@ -64,19 +80,36 @@
           <h2>Small joys that inspire my creative rhythm.</h2>
         </div>
 
+
         <div class="hobbies-grid">
-          <article 
-            v-for="(hobby, index) in hobbies" 
-            :key="index" 
-            class="hobby-card"
-            :class="index % 2 === 0 ? 'left-card' : 'right-card'"
-          >
-            <span class="hobby-icon">{{ hobby.icon }}</span>
-            <h3>{{ hobby.title }}</h3>
-            <p>{{ hobby.description }}</p>
+          <article class="hobby-card left-card">
+            <span class="hobby-icon">🎵</span>
+            <h3>Music</h3>
+            <p>I enjoy listening to music because it helps me relax and feel more inspired.</p>
+          </article>
+          <article class="hobby-card right-card">
+            <span class="hobby-icon">📚</span>
+            <h3>Bookworm</h3>
+            <p>I love reading books and discovering new ideas, stories, and perspectives.</p>
+          </article>
+          <article class="hobby-card left-card">
+            <span class="hobby-icon">🛵</span>
+            <h3>Riding</h3>
+            <p>Riding gives me space to clear my mind and enjoy the world around me.</p>
+          </article>
+          <article class="hobby-card right-card">
+            <span class="hobby-icon">📖</span>
+            <h3>Manhwa</h3>
+            <p>I enjoy the immersive stories and distinctive artwork that manhwa offers.</p>
+          </article>
+          <article class="hobby-card left-card">
+            <span class="hobby-icon">🌙</span>
+            <h3> Watching Anime</h3>
+            <p>Anime is a fun way to unwind and appreciate compelling characters and worlds.</p>
           </article>
         </div>
       </section>
+
 
       <section id="contact" class="section contact-section">
         <div class="section-heading">
@@ -84,21 +117,21 @@
           <h2>Let’s build something thoughtful together.</h2>
         </div>
 
+
         <div class="contact-card glass-card">
           <div>
             <h3>Reach me</h3>
             <p>Feel free to connect if you’d like to talk about design, web development, or collaboration.</p>
           </div>
           <ul class="contact-list">
-            <li v-for="(info, index) in contactInfo" :key="index">
-              <span>{{ info.label }}</span>
-              <a v-if="info.isLink" :href="info.url">{{ info.value }}</a>
-              <span v-else>{{ info.value }}</span>
-            </li>
+            <li><span>Phone</span><a href="tel:+639674597764">+63 967 459 7764</a></li>
+            <li><span>Email</span><a href="mailto:juliennelayon@gmail.com">juliennelayon@gmail.com</a></li>
+            <li><span>Facebook</span><span>Julienne Layon</span></li>
           </ul>
         </div>
       </section>
     </main>
+
 
     <footer class="footer">
       <p>© 2026 Julienne J. Layon. All rights reserved.</p>
@@ -106,9 +139,8 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue'
 
+<script setup lang="ts">
 useHead({
   title: 'Julienne J. Layon | Portfolio',
   meta: [
@@ -119,59 +151,13 @@ useHead({
   ]
 })
 
+
 const activeSection = ref('home')
 const fireflies = Array.from({ length: 18 }, (_, index) => index)
 
-// --- MGA DATA ARRAYS PARA SA MGA V-FOR LOOPS ---
-
-// Navigation links array
-const navLinks = [
-  { text: 'Home', link: '#home', id: 'home' },
-  { text: 'About', link: '#about', id: 'about' },
-  { text: 'Hobbies', link: '#projects', id: 'projects' },
-  { text: 'Contact', link: '#contact', id: 'contact' }
-]
-
-// Hero Section single object content
-const heroData = {
-  eyebrow: 'BSIT • BLOCK-3A • STUDENT',
-  title: "Hi, I'm Julienne J. Layon.",
-  description: 'A BSIT student who believes great websites should feel clear, personal, and welcoming. I’m learning to turn ideas into polished digital experiences one project at a time.',
-  imageSrc: '/portrait.jpg',
-  imageAlt: 'Photo of Julienne'
-}
-
-// About section items array
-const aboutCards = [
-  {
-    title: 'My About',
-    content: 'I’m a 3rd year BSIT student at Consolatrix College of Toledo City, Inc., pursuing a future in web development and software engineering. My goal is to keep learning through real-world projects, and continuous practice.'
-  },
-  {
-    title: 'What fuels me',
-    content: 'I enjoy turning ideas into clean interfaces, and learning how thoughtful design can make technology feel more human.'
-  }
-]
-
-// Hobbies array (Awtomatiko nang mo-alternate ang layout tungod sa conditional class script)
-const hobbies = [
-  { icon: '🎵', title: 'Music', description: 'I enjoy listening to music because it helps me relax and feel more inspired.' },
-  { icon: '📚', title: 'Bookworm', description: 'I love reading books and discovering new ideas, stories, and perspectives.' },
-  { icon: '🛵', title: 'Riding', description: 'Riding gives me space to clear my mind and enjoy the world around me.' },
-  { icon: '📖', title: 'Manhwa', description: 'I enjoy the immersive stories and distinctive artwork that manhwa offers.' },
-  { icon: '🌙', title: 'Watching Anime', description: 'Anime is a fun way to unwind and appreciate compelling characters and worlds.' }
-]
-
-// Contact options structure array
-const contactInfo = [
-  { label: 'Phone', value: '+63 967 459 7764', isLink: true, url: 'tel:+639674597764' },
-  { label: 'Email', value: 'juliennelayon@gmail.com', isLink: true, url: 'mailto:juliennelayon@gmail.com' },
-  { label: 'Facebook', value: 'Julienne Layon', isLink: false, url: '' }
-]
-
-// --- BUSINESS LOGIC (IntersectionObserver & Fireflies) ---
 
 let observer: IntersectionObserver | null = null
+
 
 onMounted(() => {
   const sections = document.querySelectorAll('main section[id]')
@@ -186,12 +172,15 @@ onMounted(() => {
     { rootMargin: '-35% 0px -45% 0px', threshold: 0.2 }
   )
 
+
   sections.forEach((section) => observer?.observe(section))
 })
+
 
 onBeforeUnmount(() => {
   observer?.disconnect()
 })
+
 
 const getFireflyStyle = (index: number) => ({
   left: `${(index * 11) % 100}%`,
@@ -204,11 +193,12 @@ const getFireflyStyle = (index: number) => ({
 })
 </script>
 
+
 <style scoped>
-/* Ipalabay lang imong orihinal nga CSS nga wala usba aron magpabilin ang nindot nga layout */
 :global(html) {
   scroll-behavior: smooth;
 }
+
 
 :global(body) {
   margin: 0;
@@ -219,9 +209,11 @@ const getFireflyStyle = (index: number) => ({
   overflow-x: hidden;
 }
 
+
 :global(*) {
   box-sizing: border-box;
 }
+
 
 .page-shell {
   position: relative;
@@ -232,6 +224,7 @@ const getFireflyStyle = (index: number) => ({
     radial-gradient(circle at bottom right, rgba(165, 102, 255, 0.18), transparent 30%);
 }
 
+
 .ambient {
   position: absolute;
   border-radius: 50%;
@@ -239,6 +232,7 @@ const getFireflyStyle = (index: number) => ({
   opacity: 0.35;
   pointer-events: none;
 }
+
 
 .ambient-one {
   width: 14rem;
@@ -248,6 +242,7 @@ const getFireflyStyle = (index: number) => ({
   background: rgba(87, 208, 255, 0.35);
 }
 
+
 .ambient-two {
   width: 16rem;
   height: 16rem;
@@ -256,12 +251,14 @@ const getFireflyStyle = (index: number) => ({
   background: rgba(176, 103, 255, 0.28);
 }
 
+
 .fireflies {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
 }
+
 
 .firefly {
   position: absolute;
@@ -272,6 +269,7 @@ const getFireflyStyle = (index: number) => ({
   animation: drift 10s ease-in-out infinite;
   opacity: 0.7;
 }
+
 
 @keyframes drift {
   0%, 100% {
@@ -284,12 +282,14 @@ const getFireflyStyle = (index: number) => ({
   }
 }
 
+
 .topbar,
 .content,
 .footer {
   position: relative;
   z-index: 1;
 }
+
 
 .topbar {
   display: flex;
@@ -300,6 +300,7 @@ const getFireflyStyle = (index: number) => ({
   margin: 0 auto;
 }
 
+
 .brand {
   color: #ffffff;
   text-decoration: none;
@@ -309,11 +310,13 @@ const getFireflyStyle = (index: number) => ({
   font-size: 0.95rem;
 }
 
+
 .nav-links {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+
 
 .nav-links a {
   text-decoration: none;
@@ -324,6 +327,7 @@ const getFireflyStyle = (index: number) => ({
   transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
+
 .nav-links a:hover,
 .nav-links a.active {
   background: rgba(255, 255, 255, 0.16);
@@ -331,15 +335,18 @@ const getFireflyStyle = (index: number) => ({
   transform: translateY(-1px);
 }
 
+
 .content {
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 1rem 2rem;
 }
 
+
 .section {
   padding: 2.4rem 0 1rem;
 }
+
 
 .hero {
   display: grid;
@@ -347,6 +354,7 @@ const getFireflyStyle = (index: number) => ({
   align-items: center;
   padding-top: 1.5rem;
 }
+
 
 .eyebrow {
   margin: 0 0 0.65rem;
@@ -357,12 +365,14 @@ const getFireflyStyle = (index: number) => ({
   font-weight: 700;
 }
 
+
 .hero h1,
 .section-heading h2 {
   margin: 0;
   font-size: clamp(1.9rem, 3.5vw, 3.1rem);
   line-height: 1.1;
 }
+
 
 .intro,
 .glass-card p,
@@ -373,12 +383,14 @@ const getFireflyStyle = (index: number) => ({
   font-size: 0.98rem;
 }
 
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
   margin-top: 1.2rem;
 }
+
 
 .button {
   display: inline-flex;
@@ -390,9 +402,11 @@ const getFireflyStyle = (index: number) => ({
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+
 .button:hover {
   transform: translateY(-2px);
 }
+
 
 .button.primary {
   background: linear-gradient(90deg, #7edcff 0%, #a36cff 100%);
@@ -400,16 +414,19 @@ const getFireflyStyle = (index: number) => ({
   box-shadow: 0 12px 30px rgba(122, 215, 255, 0.2);
 }
 
+
 .button.secondary {
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: white;
   background: rgba(255, 255, 255, 0.07);
 }
 
+
 .hero-visual {
   display: flex;
   justify-content: center;
 }
+
 
 .portrait-frame {
   position: relative;
@@ -422,6 +439,7 @@ const getFireflyStyle = (index: number) => ({
   animation: pulse 6s ease-in-out infinite;
 }
 
+
 .portrait-frame img {
   width: 100%;
   height: 100%;
@@ -431,6 +449,7 @@ const getFireflyStyle = (index: number) => ({
   border: 3px solid rgba(255, 255, 255, 0.55);
 }
 
+
 .starlight {
   position: absolute;
   inset: -0.65rem;
@@ -439,15 +458,18 @@ const getFireflyStyle = (index: number) => ({
   animation: rotate 8s linear infinite;
 }
 
+
 @keyframes pulse {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
 
+
 @keyframes rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
 
 .glass-card,
 .contact-card,
@@ -459,15 +481,18 @@ const getFireflyStyle = (index: number) => ({
   border-radius: 24px;
 }
 
+
 .about-grid {
   display: grid;
   gap: 1rem;
   margin-top: 1.3rem;
 }
 
+
 .glass-card {
   padding: 1.25rem;
 }
+
 
 .glass-card h3,
 .hobby-card h3,
@@ -477,21 +502,25 @@ const getFireflyStyle = (index: number) => ({
   color: #dff8ff;
 }
 
+
 .hobbies-grid {
   display: grid;
   gap: 1rem;
   margin-top: 1.2rem;
 }
 
+
 .hobby-card {
   padding: 1.15rem;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
+
 .hobby-card:hover {
   transform: translateY(-4px);
   border-color: rgba(126, 220, 255, 0.6);
 }
+
 
 .hobby-icon {
   font-size: 1.4rem;
@@ -499,12 +528,14 @@ const getFireflyStyle = (index: number) => ({
   margin-bottom: 0.55rem;
 }
 
+
 .contact-card {
   padding: 1.25rem;
   display: grid;
   gap: 1rem;
   margin-top: 1.2rem;
 }
+
 
 .contact-list {
   list-style: none;
@@ -514,11 +545,13 @@ const getFireflyStyle = (index: number) => ({
   gap: 0.8rem;
 }
 
+
 .contact-list li {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
+
 
 .contact-list span:first-child {
   color: #7edcff;
@@ -527,10 +560,12 @@ const getFireflyStyle = (index: number) => ({
   text-transform: uppercase;
 }
 
+
 .contact-list a {
   color: #ffffff;
   text-decoration: none;
 }
+
 
 .footer {
   text-align: center;
@@ -539,23 +574,28 @@ const getFireflyStyle = (index: number) => ({
   font-size: 0.9rem;
 }
 
+
 @media (min-width: 640px) {
   .topbar {
     padding: 1.2rem 1.5rem;
   }
 
+
   .content {
     padding: 0 1.5rem 2.5rem;
   }
+
 
   .hero {
     grid-template-columns: 1.1fr 0.9fr;
     gap: 2.6rem;
   }
 
+
   .about-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
 
   .contact-card {
     grid-template-columns: 1fr 1fr;
@@ -563,31 +603,40 @@ const getFireflyStyle = (index: number) => ({
   }
 }
 
+
 @media (min-width: 900px) {
   .section {
     padding: 3rem 0 1.4rem;
   }
 
+
   .hobbies-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+
   .left-card {
     margin-right: 1.5rem;
   }
+
 
   .right-card {
     margin-left: 1.5rem;
   }
 }
 
+
 @media (min-width: 1200px) {
   .content {
     padding: 0 2rem 3rem;
   }
+
 
   .hero h1 {
     max-width: 11ch;
   }
 }
 </style>
+
+
+
