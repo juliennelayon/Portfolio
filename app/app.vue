@@ -109,11 +109,9 @@
 </template>
 
 <script setup lang="ts">
-// Clear, static, and zero compilation variables to prevent any framework type errors
 </script>
 
 <style scoped>
-/* SMOOTH SCROLL */
 :global(html) {
   scroll-behavior: smooth !important;
 }
@@ -139,7 +137,6 @@
     linear-gradient(135deg, #06111d 0%, #0f2334 100%);
 }
 
-/* PURE CSS FIREFLIES */
 .fireflies {
   position: fixed;
   inset: 0;
@@ -169,7 +166,6 @@
   50% { transform: translate(25px, -25px) scale(1.2); opacity: 0.9; }
 }
 
-/* FIXED NAVBAR */
 .topbar {
   position: fixed;
   top: 0;
@@ -179,7 +175,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.2rem;
   background: rgba(6, 17, 29, 0.95); 
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
@@ -189,21 +185,21 @@
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 .nav-links {
   display: flex;
-  gap: 1.2rem;
+  gap: 0.8rem;
 }
 .nav-item {
   position: relative;
   text-decoration: none;
   color: rgba(247, 248, 255, 0.7);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 0.4rem 0;
   transition: color 0.3s ease;
@@ -273,7 +269,6 @@
 .hero-visual { display: flex; justify-content: center; }
 .portrait-container { position: relative; width: min(290px, 68vw); aspect-ratio: 1; }
 
-/* PORTRAIT CARD WITH BOUNCING FLOATING ANIMATION */
 .portrait-frame {
   width: 100%;
   height: 100%;
@@ -294,14 +289,13 @@
   border: 3px solid rgba(255, 255, 255, 0.8);
 }
 
-/* SLOW-MOTION LAYER FOR THE TWIN STARS */
 .star-orbit-layer {
   position: absolute;
   inset: -1.5rem;
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
-  animation: slow-orbit-rotate 32s linear infinite; /* Slow-mo orbit rotation */
+  animation: slow-orbit-rotate 32s linear infinite;
 }
 .star {
   position: absolute;
@@ -333,7 +327,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* CARDS CORE STRUCTURE */
 .glass-card, .contact-card, .hobby-card {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
@@ -385,10 +378,12 @@
   margin-top: 3rem;
 }
 
-/* RESPONSIVE QUERIES */
+
 @media (min-width: 650px) {
   .topbar { padding: 1.2rem 3rem; }
   .nav-links { gap: 2rem; }
+  .brand { font-size: 1rem; letter-spacing: 0.15em; }
+  .nav-item { font-size: 0.85rem; letter-spacing: 0.08em; }
   .content { padding-top: 95px; }
   .hero { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
   .about-grid { grid-template-columns: repeat(2, 1fr); }
